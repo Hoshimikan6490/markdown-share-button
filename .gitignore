@@ -1,3 +1,11 @@
 node_modules
 .wrangler
 .dev.vars*
+
+# scripts/build.mjs の生成物（wrangler dev / deploy 時に自動生成）
+public/api/
+public/docs/
+public/.well-known/
+public/openapi.json
+public/healthz
+public/sitemap.xml

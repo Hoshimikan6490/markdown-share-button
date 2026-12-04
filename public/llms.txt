@@ -67,3 +67,11 @@
 ## 詳細
 
 - [解説記事 (note)](https://note.com/hoshimikan6490/n/n80816e1e839d)
+
+## API・AIエージェント向け
+
+- API ドキュメント: https://markdown-share-button.hoshimikan6490.com/docs/api （Markdown 版: /docs/api.md）
+- OpenAPI 定義: https://markdown-share-button.hoshimikan6490.com/openapi.json
+- 対応SNSの一覧（JSON）: https://markdown-share-button.hoshimikan6490.com/api/v1/services.json
+- API カタログ (RFC 9727): https://markdown-share-button.hoshimikan6490.com/.well-known/api-catalog
+- ブラウザ上のAIエージェント向けに、トップページで WebMCP ツール `list_share_services` と `generate_share_buttons` を提供しています（/agent-tools.js）。

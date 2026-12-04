@@ -7,7 +7,7 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Robots-Tag: noimageai
-  Link: </llms.txt>; rel="alternate"; type="text/markdown"
+  Link: </llms.txt>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"; type="application/json", </docs/api>; rel="service-doc"; type="text/html"
 
 # 画像ファイル自体もAIの学習・利用を不可（/* の X-Robots-Tag と結合され "noimageai, noai" になる）
 /images/*
@@ -18,4 +18,24 @@
   Content-Type: text/markdown; charset=utf-8
 
 /robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+
+# 以下は scripts/build.mjs の生成物
+/healthz
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: no-store
+
+/api/*
+  Cache-Control: public, max-age=3600
+
+/docs/api.md
+  Content-Type: text/markdown; charset=utf-8
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+
+/.well-known/security.txt
   Content-Type: text/plain; charset=utf-8

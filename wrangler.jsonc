@@ -2,11 +2,16 @@
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "markdown-share-button",
 	"compatibility_date": "2026-12-04",
+	// API・ドキュメント・sitemap などの静的ファイルを public/ に生成してから dev / deploy する
+	"build": {
+		"command": "npm run build",
+		"watch_dir": ["./scripts", "./public/js"]
+	},
 	// 静的アセットのみの Worker（main / assets.binding は不要）
 	"assets": {
 		"directory": "./public",
-		// Pages は 404.html が無い場合 SPA として index.html を返していたため、その挙動を維持
-		"not_found_handling": "single-page-application"
+		// 存在しないパスには public/404.html を 404 ステータスで返す（ソフト404を防ぐ）
+		"not_found_handling": "404-page"
 	},
 	// カスタムドメイン（デプロイ時に DNS レコードと証明書が自動作成される）
 	"routes": [

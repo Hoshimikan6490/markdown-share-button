@@ -34,3 +34,6 @@ User-agent: omgili
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /images/
+
+# サイトマップ
+Sitemap: https://markdown-share-button.hoshimikan6490.com/sitemap.xml
