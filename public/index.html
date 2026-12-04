@@ -433,26 +433,57 @@
 			}
 
 			function generateOutput() {
-				let url = document.getElementById('url').value;
-				if (!url) {
+				let rawUrl = document.getElementById('url').value.trim();
+				if (!rawUrl) {
 					alert('URLを入力してください。');
 					return;
+				}
+				// 共有先のクエリパラメータとして渡すため、URL全体をエンコード
+				// （エンコードしないと `&` や `#` を含むURLが途中で切れる）
+				// `(` `)` はmarkdownのリンク記法を壊すため追加でエンコード
+				let url = encodeURIComponent(rawUrl)
+					.replace(/\(/g, '%28')
+					.replace(/\)/g, '%29');
+
+				// メールが選択されている場合は、生成を始める前に入力内容を検証する
+				// （forEach内でreturnしても他のSNSの生成は止まらないため）
+				if (document.getElementById('email').checked) {
+					let emailAddressInput = document
+						.getElementById('emailAddress')
+						.value.trim();
+					if (
+						!emailAddressInput ||
+						!document.getElementById('email-subject').value ||
+						!document.getElementById('email-body').value
+					) {
+						alert(
+							'メールを選択した場合、送信先アドレスと件名と本文を全て入力してください。',
+						);
+						return;
+					}
+
+					if (
+						!emailAddressInput.match(
+							/^[a-zA-Z0-9.+_-]+@.+\.[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]$/,
+						)
+					) {
+						alert(
+							'メールアドレスの形式が正しくありません。\nメールアドレスが正しく入力されているか確認してください。',
+						);
+						return;
+					}
 				}
 
 				let selectedSNS = [];
 				let xText = encodeURIComponent(document.getElementById('x-text').value);
-				let xHashtags = encodeURIComponent(
-					document.getElementById('x-hashtags').value,
-				);
+				let xHashtags = document.getElementById('x-hashtags').value;
 				let xAccount = encodeURIComponent(
 					document.getElementById('x-account').value,
 				);
 				let twitterText = encodeURIComponent(
 					document.getElementById('twitter-text').value,
 				);
-				let twitterHashtags = encodeURIComponent(
-					document.getElementById('twitter-hashtags').value,
-				);
+				let twitterHashtags = document.getElementById('twitter-hashtags').value;
 				let twitterAccount = encodeURIComponent(
 					document.getElementById('twitter-account').value,
 				);
@@ -472,9 +503,9 @@
 					document.getElementById('email-body').value,
 				);
 
-				// ハッシュタグの入力値を調整
-				xHashtags = checkHashtags(xHashtags);
-				twitterHashtags = checkHashtags(twitterHashtags);
+				// ハッシュタグの入力値を調整（`#`・空白の除去とカンマ分割を行ってから各タグをエンコード）
+				xHashtags = checkHashtags(xHashtags).map(encodeURIComponent);
+				twitterHashtags = checkHashtags(twitterHashtags).map(encodeURIComponent);
 
 				document
 					.querySelectorAll('input[type=checkbox]:checked')
@@ -509,25 +540,10 @@
 								selectedSNS.push(pocketMarkdown);
 								break;
 							case 'email':
-								let emailAddress =
-									document.getElementById('emailAddress').value;
-								if (!emailAddress || !emailSubject || !emailBody) {
-									alert(
-										'メールを選択した場合、送信先アドレスと件名と本文を全て入力してください。',
-									);
-									return;
-								}
-
-								if (
-									!emailAddress.match(
-										/[a-zA-Z0-9.+_-]+@.+\.[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]/,
-									)
-								) {
-									alert(
-										'メールアドレスの形式が正しくありません。\nメールアドレスが正しく入力されているか確認してください。',
-									);
-									return;
-								}
+								// 入力内容の検証は generateOutput の冒頭で実施済み
+								let emailAddress = document
+									.getElementById('emailAddress')
+									.value.trim();
 
 								let emailLogo =
 									'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IS0tIFVwbG9hZGVkIHRvOiBTVkcgUmVwbywgd3d3LnN2Z3JlcG8uY29tLCBHZW5lcmF0b3I6IFNWRyBSZXBvIE1peGVyIFRvb2xzIC0tPg0KPHN2ZyBmaWxsPSIjMDAwMDAwIiB3aWR0aD0iODAwcHgiIGhlaWdodD0iODAwcHgiIHZpZXdCb3g9IjAgMCAxOTIwIDE5MjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+DQogICAgPHBhdGggZD0iTTE5MjAgNDI4LjI2NnYxMTg5LjU0bC00NjQuMTYtNTgwLjE0Ni04OC4yMDMgNzAuNTg1IDQ2OC42NzkgNTg1LjkwNEg4My42ODRsNDY4LjY3OS01ODUuOTA0LTg4LjIwMi03MC41ODVMMCAxNjE3LjgwNVY0MjguMjY1bDk1OS45NDQgODMyLjQ0MUwxOTIwIDQyOC4yNjZaTTE5MTkuOTMyIDIyNnY1Mi42MjdsLTk1OS45NDMgODMyLjQ0TC4wNDUgMjc4LjYyOFYyMjZoMTkxOS44ODdaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4NCjwvc3ZnPg==';
@@ -559,7 +575,7 @@
 				}
 
 				navigator.clipboard
-					.writeText()
+					.writeText(text)
 					.then(() => {
 						alert('コピーしました。');
 					})
