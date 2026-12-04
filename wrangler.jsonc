@@ -1,0 +1,21 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "markdown-share-button",
+	"compatibility_date": "2026-12-04",
+	// 静的アセットのみの Worker（main / assets.binding は不要）
+	"assets": {
+		"directory": "./public",
+		// Pages は 404.html が無い場合 SPA として index.html を返していたため、その挙動を維持
+		"not_found_handling": "single-page-application"
+	},
+	// カスタムドメイン（デプロイ時に DNS レコードと証明書が自動作成される）
+	"routes": [
+		{
+			"pattern": "markdown-share-button.hoshimikan6490.com",
+			"custom_domain": true
+		}
+	],
+	// *.workers.dev / プレビューURLでの公開を無効化し、正規URLを1つに統一
+	"workers_dev": false,
+	"preview_urls": false
+}

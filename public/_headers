@@ -1,0 +1,11 @@
+# Pages が既定で付与していたヘッダーの復元 + セキュリティ / AI対策ヘッダー
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Access-Control-Allow-Origin: *
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Robots-Tag: noai, noimageai
+
+/images/*
+  Cache-Control: public, max-age=86400

@@ -10,15 +10,18 @@
 		/>
 		<meta name="keywords" content="SNS,共有,ボタン,作成,ツール,markdown" />
 		<meta name="author" content="Hoshimikan6490" />
+		<!-- AIによる学習・画像利用を拒否（検索エンジンへのインデックスは許可） -->
+		<meta name="robots" content="index, follow, noai, noimageai" />
+		<link rel="canonical" href="https://markdown-share-button.hoshimikan6490.com/" />
 		<meta property="og:title" content="SNS共有ボタン作成ツール" />
 		<meta property="og:type" content="website" />
 		<meta
 			property="og:url"
-			content="https://hoshimikan6490.com/markdown-share-button/"
+			content="https://markdown-share-button.hoshimikan6490.com/"
 		/>
 		<meta
 			property="og:image"
-			content="https://hoshimikan6490.com/markdown-share-button/images/thumbnail.png"
+			content="https://markdown-share-button.hoshimikan6490.com/images/thumbnail.png"
 		/>
 		<meta
 			property="og:description"
@@ -28,7 +31,7 @@
 		<meta property="og:locale" content="ja_JP" />
 		<meta
 			property="twitter:image"
-			content="https://hoshimikan6490.com/markdown-share-button/images/thumbnail.png"
+			content="https://markdown-share-button.hoshimikan6490.com/images/thumbnail.png"
 		/>
 		<meta property="twitter:site" content="@hoshimikan6490" />
 		<meta property="twitter:card" content="summary_large_image" />
@@ -223,7 +226,7 @@
 			<label for="x" class="sns-option">
 				<input type="checkbox" id="x" value="x" onchange="toggleDetails('x')" />
 				<img
-					src="markdown-share-button/images/x-logo.svg"
+					src="/images/x-logo.svg"
 					alt="X"
 					id="x-logo"
 				/>
@@ -255,7 +258,7 @@
 					onchange="toggleDetails('twitter')"
 				/>
 				<img
-					src="markdown-share-button/images/twitter-logo.svg"
+					src="/images/twitter-logo.svg"
 					alt="Twitter"
 				/>
 				Twitter
@@ -285,7 +288,7 @@
 			<label for="facebook" class="sns-option">
 				<input type="checkbox" id="facebook" value="facebook" />
 				<img
-					src="markdown-share-button/images/facebook-logo.svg"
+					src="/images/facebook-logo.svg"
 					alt="Facebook"
 				/>
 				Facebook
@@ -297,7 +300,7 @@
 					value="line"
 					onchange="toggleDetails('line')"
 				/>
-				<img src="markdown-share-button/images/line-logo.svg" alt="LINE" />
+				<img src="/images/line-logo.svg" alt="LINE" />
 				LINE
 			</label>
 
@@ -319,7 +322,7 @@
 					onchange="toggleDetails('misskey')"
 				/>
 				<img
-					src="markdown-share-button/images/misskey-logo.svg"
+					src="/images/misskey-logo.svg"
 					alt="Misskey"
 				/>
 				Misskey(misskey.io)
@@ -343,7 +346,7 @@
 
 			<label for="pocket" class="sns-option">
 				<input type="checkbox" id="pocket" value="pocket" />
-				<img src="markdown-share-button/images/pocket-logo.svg" alt="Pocket" />
+				<img src="/images/pocket-logo.svg" alt="Pocket" />
 				Pocket
 			</label>
 
@@ -355,7 +358,7 @@
 					onchange="toggleDetails('email')"
 					autocomplete="email"
 				/>
-				<img src="markdown-share-button/images/email-logo.svg" alt="email" />
+				<img src="/images/email-logo.svg" alt="email" />
 				email
 			</label>
 
@@ -392,29 +395,6 @@
 		</div>
 
 		<script>
-			(window.onload = function () {
-				let uri = new URL(window.location.href);
-				if (
-					uri.hostname.includes('markdown-share-button.pages.dev') ||
-					uri.hostname == 'localhost'
-				) {
-					document.querySelectorAll('img').forEach((img) => {
-						img.src = img.src.replace('markdown-share-button/', '');
-					});
-				}
-				if (
-					uri.hostname === 'hoshimikan6490.com' &&
-					uri.pathname.includes('/markdown-share-button')
-				) {
-					document.querySelectorAll('img').forEach((img) => {
-						img.src = img.src.replace(
-							'/markdown-share-button/markdown-share-button/',
-							'/markdown-share-button/',
-						);
-					});
-				}
-			})();
-
 			function toggleDetails(type) {
 				let checkbox = document.getElementById(type);
 				document.getElementById(`${type}-details`).style.display =

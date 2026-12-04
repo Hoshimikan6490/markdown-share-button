@@ -3,10 +3,10 @@ const path = require("path");
 const app = express();
 
 // 画像ファイルを読み込むための設定
-app.use("/images", express.static(path.join(__dirname, "../images")));
+app.use("/images", express.static(path.join(__dirname, "../public/images")));
 
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "../index.html"));
+  res.sendFile(path.join(__dirname, "../public/index.html"));
 });
 
 app.listen(3000, () => {
