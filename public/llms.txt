@@ -1,0 +1,69 @@
+# SNS共有ボタン作成ツール (markdown-share-button)
+
+> markdown（GitHub の README、ブログ記事など）に貼り付けられる SNS 共有ボタンの文字列を生成する、無料のブラウザ上ツールです。共有したい URL を入力し、SNS を選ぶと、shields.io のバッジ画像を使った markdown のリンク文字列が生成されます。
+
+- URL: https://markdown-share-button.hoshimikan6490.com/
+- 作者: Hoshimikan6490 (https://hoshimikan6490.com)
+- ソースコード: https://github.com/Hoshimikan6490/markdown-share-button
+- 利用方針: このページのテキストは検索・AI による学習・回答生成に利用して構いません。画像（/images/ 以下）は AI による利用を許可していません。
+
+## 使い方
+
+1. https://markdown-share-button.hoshimikan6490.com/ を開く。
+2. 共有したい URL を入力する。
+3. 共有先の SNS を選び、必要に応じて詳細（共有テキスト、ハッシュタグなど）を入力する。
+4. 「生成」ボタンを押し、出力された文字列を markdown に貼り付ける。
+
+## 生成される文字列の形式
+
+各 SNS のボタンは次の形式の markdown です。`{URL}` などのパラメータは URL エンコード（`encodeURIComponent`、加えて `(` `)` を `%28` `%29` に変換）した値が入ります。
+
+### 𝕏 (X)
+
+```markdown
+[![X共有ボタン](https://img.shields.io/twitter/url?url=https://x.com/share&style=social&logo=x&label=𝕏で共有する)](https://x.com/share?text={テキスト}&url={URL}&hashtags={タグ1},{タグ2}&via={アカウントID})
+```
+
+- `text`、`hashtags`、`via` は任意。ハッシュタグは `#` と空白を除き、カンマ区切りで指定。
+
+### Twitter
+
+```markdown
+[![twitter共有ボタン](https://img.shields.io/twitter/url?url=https://twitter.com/share&style=social&logo={Twitterロゴのdata URI}&label=Twitterで共有する)](https://twitter.com/share?text={テキスト}&url={URL}&hashtags={タグ1},{タグ2}&via={アカウントID})
+```
+
+### Facebook
+
+```markdown
+[![Facebook共有ボタン](https://img.shields.io/twitter/url?url=https://www.facebook.com/plugins/share_button.php?&width=102&height=20&style=social&logo=facebook&logoSize=auto&label=Facebookで共有する)](https://www.facebook.com/sharer/sharer.php?u={URL})
+```
+
+### LINE
+
+```markdown
+[![LINE共有ボタン](https://img.shields.io/twitter/url?url=https://social-plugins.line.me/lineit/share&width=102&height=20&style=social&logo={LINEロゴのdata URI}&logoSize=auto&label=LINEで共有する)](https://social-plugins.line.me/lineit/share?url={URL}&text={テキスト})
+```
+
+### Misskey (misskey.io)
+
+```markdown
+[![misskey共有ボタン](https://img.shields.io/twitter/url?url=https://misskey.io/share&style=social&logo=misskey&logoSize=auto&label=misskeyで共有する)](https://misskey.io/share?url={URL}&title={タイトル}&text={テキスト})
+```
+
+### Pocket
+
+```markdown
+[![Pocket共有ボタン](https://img.shields.io/twitter/url?url=https://getpocket.com/edit&style=social&logo=pocket&logoSize=auto&label=Pocketで共有する)](https://getpocket.com/edit?url={URL})
+```
+
+### メール (mailto)
+
+```markdown
+[![Email共有ボタン](https://img.shields.io/twitter/url?url=http://mail.google.com&style=social&logo={メールロゴのdata URI}&logoColor=black&logoSize=auto&label=Emailで共有する)](mailto:{送信先アドレス}?body={本文}%0D%0A{URL}&subject={件名})
+```
+
+- メールを選択した場合、送信先アドレス・件名・本文はすべて必須。
+
+## 詳細
+
+- [解説記事 (note)](https://note.com/hoshimikan6490/n/n80816e1e839d)

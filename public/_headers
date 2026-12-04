@@ -1,11 +1,21 @@
-# Pages が既定で付与していたヘッダーの復元 + セキュリティ / AI対策ヘッダー
+# Pages が既定で付与していたヘッダーの復元 + セキュリティヘッダー
+# AI方針: テキストは利用可 / 画像はAIによる利用不可（noimageai）
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Access-Control-Allow-Origin: *
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  X-Robots-Tag: noai, noimageai
+  X-Robots-Tag: noimageai
+  Link: </llms.txt>; rel="alternate"; type="text/markdown"
 
+# 画像ファイル自体もAIの学習・利用を不可（/* の X-Robots-Tag と結合され "noimageai, noai" になる）
 /images/*
+  X-Robots-Tag: noai
   Cache-Control: public, max-age=86400
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8

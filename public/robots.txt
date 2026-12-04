@@ -1,10 +1,12 @@
+# 方針: テキストは検索・AI(学習/回答生成)ともに利用可。画像はAIによる利用を不可。
+# AI/LLM向けのサイト説明: https://markdown-share-button.hoshimikan6490.com/llms.txt
+
 # Content Signals (https://contentsignals.org/)
-# search: 検索結果への表示は許可 / ai-input: AIの回答生成への利用は拒否 / ai-train: AIの学習への利用は拒否
 User-agent: *
-Content-Signal: search=yes, ai-input=no, ai-train=no
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-# AIクローラー / AIエージェントのブロック
+# AIクローラー / AIエージェント: ページ本文は取得可、画像ディレクトリのみ不可
 User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: OAI-SearchBot
@@ -29,4 +31,6 @@ User-agent: MistralAI-User
 User-agent: AI2Bot
 User-agent: Timpibot
 User-agent: omgili
-Disallow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /images/

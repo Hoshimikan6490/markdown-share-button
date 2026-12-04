@@ -10,9 +10,47 @@
 		/>
 		<meta name="keywords" content="SNS,共有,ボタン,作成,ツール,markdown" />
 		<meta name="author" content="Hoshimikan6490" />
-		<!-- AIによる学習・画像利用を拒否（検索エンジンへのインデックスは許可） -->
-		<meta name="robots" content="index, follow, noai, noimageai" />
+		<!-- テキストはAIの利用可、画像はAIによる利用を拒否 -->
+		<meta name="robots" content="index, follow, noimageai" />
 		<link rel="canonical" href="https://markdown-share-button.hoshimikan6490.com/" />
+		<!-- AI/LLM向けにサイトの説明と共有URLの仕様をまとめたテキスト -->
+		<link
+			rel="alternate"
+			type="text/markdown"
+			href="/llms.txt"
+			title="LLM向けのサイト説明 (llms.txt)"
+		/>
+		<!-- 構造化データ（AI・検索エンジンがツールの内容を理解しやすくするため） -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebApplication",
+				"name": "SNS共有ボタン作成ツール",
+				"alternateName": "markdown-share-button",
+				"url": "https://markdown-share-button.hoshimikan6490.com/",
+				"description": "markdown用SNS共有ボタン作成ツールです。URLを入力し、共有したいSNSを選択すると、そのSNS用の共有ボタンの文字列が生成されます。",
+				"inLanguage": "ja",
+				"applicationCategory": "UtilitiesApplication",
+				"operatingSystem": "Any (Web browser)",
+				"isAccessibleForFree": true,
+				"offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+				"featureList": [
+					"𝕏 (X) 共有ボタン",
+					"Twitter 共有ボタン",
+					"Facebook 共有ボタン",
+					"LINE 共有ボタン",
+					"Misskey (misskey.io) 共有ボタン",
+					"Pocket 共有ボタン",
+					"メール (mailto) 共有ボタン"
+				],
+				"author": {
+					"@type": "Person",
+					"name": "Hoshimikan6490",
+					"url": "https://hoshimikan6490.com"
+				},
+				"codeRepository": "https://github.com/Hoshimikan6490/markdown-share-button"
+			}
+		</script>
 		<meta property="og:title" content="SNS共有ボタン作成ツール" />
 		<meta property="og:type" content="website" />
 		<meta
@@ -58,8 +96,18 @@
 				margin: 0 auto;
 			}
 
-			h2,
+			h1,
 			h3 {
+				text-align: center;
+			}
+
+			h1 {
+				font-size: 1.5em;
+			}
+
+			.lead {
+				font-size: 13px;
+				color: #555;
 				text-align: center;
 			}
 
@@ -212,8 +260,11 @@
 	</head>
 
 	<body>
-		<div class="container">
-			<h2>SNS共有ボタン作成ツール</h2>
+		<main class="container">
+			<h1>SNS共有ボタン作成ツール</h1>
+			<p class="lead">
+				markdown（README・ブログ記事など）に貼り付けられる、SNS共有ボタンの文字列を生成します。
+			</p>
 			<h3><label for="url">URLを入力:</label></h3>
 			<textarea
 				name="url"
@@ -382,8 +433,8 @@
 				URLを入力し、SNSを選択したら、「生成」ボタンを押してください。
 			</p>
 			<button onclick="copyOutput()">コピー</button>
-		</div>
-		<div class="credit">
+		</main>
+		<footer class="credit">
 			<div>
 				<p>version 1.0.11</p>
 			</div>
@@ -392,7 +443,7 @@
 					created by <a href="https://hoshimikan6490.com">Hoshimikan6490</a>
 				</p>
 			</div>
-		</div>
+		</footer>
 
 		<script>
 			function toggleDetails(type) {
